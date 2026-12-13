@@ -20,8 +20,8 @@ const PendingStatus = ({ match, status: { status, queueSize, position } }) => {
 
   const etaText = calculateEta(queuePosition);
 
-  const statusDescription = isNotQueued ?
-    (
+  const statusDescription = isNotQueued
+    ? (
       <p>
         You can now request a download of your creation as a video,
         which you can play anywhere, put it in a slideshow or
@@ -74,6 +74,8 @@ PendingStatus.propTypes = {
   match: PropTypes.object,
   status: PropTypes.shape({
     queueSize: PropTypes.number,
+    position: PropTypes.number,
+    status: PropTypes.string,
   }),
 };
 

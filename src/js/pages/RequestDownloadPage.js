@@ -12,18 +12,17 @@ import EmailRequestField from '../download/EmailRequestField';
 import calculateEta from '../api/calculateEta';
 import { getLastStatus } from '../api/queueApi';
 
-
 class RequestDownloadPage extends Component {
   static propTypes = {
     match: PropTypes.object,
-  }
+  };
 
   state = {
     isLoading: true,
     status: null,
-  }
+  };
 
-  componentDidMount = async () => {
+  async componentDidMount() {
     const { match: { params } } = this.props;
     const { openingKey } = params;
     const status = await getLastStatus(openingKey);
@@ -48,7 +47,7 @@ class RequestDownloadPage extends Component {
         You can still pay to get it earlier if you want.
       </p>
     );
-  }
+  };
 
   renderContent = () => (
     <Fragment>
@@ -57,16 +56,16 @@ class RequestDownloadPage extends Component {
       <DonateOrNotDonate hideNoDonateOption />
 
       <p>
-      Fill your email below and when your video is ready you will
-      receive a message with the link to download it.
-      We promise not to send spam!
+        Fill your email below and when your video is ready you will
+        receive a message with the link to download it.
+        We promise not to send spam!
       </p>
 
       <TermsOfServiceAcceptance />
       <ContactButton />
       <EmailRequestField />
     </Fragment>
-  )
+  );
 
   render() {
     const { isLoading } = this.state;

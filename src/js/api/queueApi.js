@@ -10,7 +10,7 @@ const State = {
   email: null,
 };
 
-const _saveStatusFromResponse = (response) => {
+const _saveStatusFromResponse = response => {
   const status = response.data;
   State.status = status;
   return status;
@@ -24,15 +24,14 @@ const _postDownloadRequest = (code, emails) => http.post('/request', {
   app,
 });
 
-export const fetchStatus = async code =>
-  _saveStatusFromResponse(await _getRequestStatus(code));
+export const fetchStatus = async code => _saveStatusFromResponse(await _getRequestStatus(code));
 
 export const requestDownload = async (code, email) => {
   State.email = email;
   return _saveStatusFromResponse(await _postDownloadRequest(code, email));
 };
 
-export const getLastStatus = (code) => {
+export const getLastStatus = code => {
   if (State.status) {
     return State.status;
   }

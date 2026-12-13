@@ -23,14 +23,14 @@ class VideoContainer extends Component {
     opening: PropTypes.object,
     onVideoEnd: PropTypes.func,
     playAgain: PropTypes.bool,
-  }
+  };
 
   static defaultProps = {
     fullscreen: false,
     configurations: {
       texts: [],
     },
-  }
+  };
 
   constructor() {
     super();
@@ -107,9 +107,9 @@ class VideoContainer extends Component {
         showPlayButton: false,
       });
     }, ANIMATION_START_DELAY);
-  }
+  };
 
-  onVideoStateChange = (event) => {
+  onVideoStateChange = event => {
     Raven.captureBreadcrumb({
       message: 'Video state change',
       category: 'videoPlayer',
@@ -148,7 +148,7 @@ class VideoContainer extends Component {
         showPlayButton: false,
       });
     }
-  }
+  };
 
   onVideoReady = () => {
     Raven.captureBreadcrumb({
@@ -158,7 +158,7 @@ class VideoContainer extends Component {
     this.setState({
       videoReady: true,
     });
-  }
+  };
 
   onVideoEnd = () => {
     Raven.captureBreadcrumb({
@@ -171,16 +171,16 @@ class VideoContainer extends Component {
       videoStarted: false,
       videoEnded: true,
     });
-  }
+  };
 
   onVideoPause = () => {
     Raven.captureBreadcrumb({
       message: 'Video paused',
       category: 'videoPlayer',
     });
-  }
+  };
 
-  onVideoError = (event) => {
+  onVideoError = event => {
     Raven.captureBreadcrumb({
       message: 'Video error',
       category: 'videoPlayer',
@@ -194,9 +194,9 @@ class VideoContainer extends Component {
       videoError: event.data,
       videoReady: false,
     });
-  }
+  };
 
-  onVideoPlaybackRateChange = (event) => {
+  onVideoPlaybackRateChange = event => {
     Raven.captureBreadcrumb({
       message: 'Video playback rate change',
       category: 'videoPlayer',
@@ -204,9 +204,9 @@ class VideoContainer extends Component {
         data: event.data,
       },
     });
-  }
+  };
 
-  onVideoPlaybackQualityChange = (event) => {
+  onVideoPlaybackQualityChange = event => {
     Raven.captureBreadcrumb({
       message: 'Video playback quality change',
       category: 'videoPlayer',
@@ -214,7 +214,7 @@ class VideoContainer extends Component {
         data: event.data,
       },
     });
-  }
+  };
 
   _handleClickPlay = () => {
     this.videoPlayer.current.play();
@@ -258,19 +258,19 @@ class VideoContainer extends Component {
               hasPlayerError={videoError}
             />
 
-            {!!opening &&
+            {!!opening
+              && (
               <VideoOverlay
                 configurations={configurations}
                 playing={videoPlaying}
                 playStart={videoStarted}
               />
-            }
+              )}
           </Fullscreen>
         </div>
 
-        {showPlayButton &&
-          <PlayVideoButton onClick={this._handleClickPlay} />
-        }
+        {showPlayButton
+          && <PlayVideoButton onClick={this._handleClickPlay} />}
         <LoadingLayer isLoading={!showPlayButton && isLoading} />
       </Fragment>
     );
@@ -284,7 +284,6 @@ const mapConfigurationsToProps = context => ({
 const mapOpeningProviderToProps = context => ({
   opening: context.opening,
 });
-
 
 const connectConfigurations = connectContext(AnimationConfigContext, mapConfigurationsToProps);
 const connectOpeningProvider = connectContext(OpeningProvider, mapOpeningProviderToProps);

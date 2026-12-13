@@ -14,7 +14,7 @@ const OpeningContext = React.createContext();
 class OpeningProvider extends Component {
   static propTypes = {
     children: PropTypes.node,
-  }
+  };
 
   state = {
     opening: null,
@@ -54,7 +54,7 @@ class OpeningProvider extends Component {
         opening = await fetchKey(openingKey);
       } catch (error) {
         showErrorAlert({ text: `We could not load the introduction "${openingKey}".`, cancelButtonText: 'RELOAD PAGE' })
-          .then((result) => {
+          .then(result => {
             if (!result.value) {
               window.location.reload();
             }
@@ -64,7 +64,7 @@ class OpeningProvider extends Component {
 
       if (!opening) {
         showErrorAlert({ text: `The introduction with the key "${openingKey}" was not found.` })
-          .then((result) => {
+          .then(result => {
             if (!result.value) {
               history.push('/');
             }
@@ -81,7 +81,7 @@ class OpeningProvider extends Component {
     clearOpening: () => {
       this.setState({ opening: null, key: null });
     },
-  }
+  };
 
   render() {
     return (

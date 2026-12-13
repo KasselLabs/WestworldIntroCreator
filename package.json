@@ -8,42 +8,39 @@
   "private": true,
   "scripts": {
     "change-time-factor": "./changeTime.sh",
-    "clear": "rm -rf dist .cache",
-    "build": "npm run clear && parcel build ./src/index.html --public-url / --no-cache",
-    "build-renderer": "APPLICATION_MODE=renderer npm run build -- --no-source-maps",
+    "clear": "rm -rf dist .parcel-cache",
+    "build": "npm run clear && parcel build ./src/index.html --public-url / --no-source-maps",
+    "build-renderer": "APPLICATION_MODE=renderer npm run build",
     "start-renderer": "http-server dist -p 3000",
-    "build-dev": "npm run build --public-url / --no-cache",
-    "start": "parcel ./src/index.html -p 8080 --no-hmr",
-    "test": "jest",
-    "test:watch": "npm test --watchAll",
-    "test:coverage": "npm test --coverage",
-    "test:coverage:results": "google-chrome coverage/lcov-report/index.html",
-    "lint": "eslint src/"
+    "build-dev": "npm run build",
+    "start": "parcel ./src/index.html --port 8080 --no-hmr",
+    "test": "node --test test/*.test.cjs",
+    "lint": "eslint src/",
+    "test:watch": "node --test --watch test/*.test.cjs",
+    "test:coverage": "node --experimental-test-coverage --test test/*.test.cjs",
+    "lint:fix": "npm run lint -- --fix"
   },
   "devDependencies": {
-    "babel-eslint": "^8.2.2",
-    "babel-plugin-transform-class-properties": "^6.24.1",
-    "babel-plugin-transform-object-rest-spread": "^6.26.0",
-    "babel-plugin-transform-runtime": "^6.23.0",
-    "babel-preset-env": "^1.6.1",
-    "eslint": "^4.19.1",
-    "eslint-config-airbnb": "^16.1.0",
-    "eslint-plugin-import": "^2.9.0",
-    "eslint-plugin-jsx-a11y": "^6.0.3",
-    "eslint-plugin-react": "^7.8.2",
-    "http-server": "^0.11.1",
-    "jest": "^23.1.0",
-    "parcel-bundler": "^1.9.2",
-    "stylint": "^1.5.9",
-    "stylus": "^0.54.5"
+    "@babel/core": "^7.24.0",
+    "@babel/eslint-parser": "^7.23.0",
+    "@babel/preset-react": "^7.24.0",
+    "@parcel/packager-raw-url": "^2.16.4",
+    "@parcel/transformer-stylus": "^2.13.3",
+    "eslint": "^8.57.0",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-plugin-import": "^2.29.0",
+    "eslint-plugin-jsx-a11y": "^6.8.0",
+    "eslint-plugin-react": "^7.33.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "http-server": "^14.1.1",
+    "parcel": "^2.13.3"
   },
   "dependencies": {
-    "axios": "^0.18.1",
-    "babel-preset-react": "^6.24.1",
+    "axios": "^1.22.0",
     "bowser": "^2.5.3",
     "clappr": "^0.3.6",
     "classnames": "^2.3.1",
-    "dompurify": "^3.0.6",
+    "dompurify": "^3.5.1",
     "fscreen": "^1.0.2",
     "fullscreen-polyfill": "^1.0.2",
     "humanize-duration": "^3.18.0",
@@ -55,6 +52,18 @@
     "react-fullscreen-crossbrowser": "^1.0.9",
     "react-router-dom": "^4.3.1",
     "react-youtube": "^7.5.0",
-    "sweetalert2": "7.17"
+    "sweetalert2": "7.17",
+    "prop-types": "^15.8.1",
+    "core-js": "^3.49.0",
+    "raven-js": "3.27.2"
+  },
+  "browserslist": "> 0.5%, last 2 versions, not dead",
+  "overrides": {
+    "eslint": {
+      "file-entry-cache": "8.0.0"
+    },
+    "stylus": {
+      "glob": "14.0.9"
+    }
   }
 }

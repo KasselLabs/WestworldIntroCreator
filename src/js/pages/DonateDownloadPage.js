@@ -2,6 +2,7 @@ import React, { useRef, useCallback, useEffect } from 'react';
 import PropTypes from 'prop-types';
 
 import Loader from '../download/Loader';
+import { postAmount, purchaseEvent } from '../api/paymentFrame';
 import { paymentPageUrl } from '../api/config';
 import DownloadPageContainer from '../download/DownloadPageContainer';
 import ContactButton from '../common/ContactButton';
@@ -14,29 +15,14 @@ const DonateDownloadPage = ({ match }) => {
   const { openingKey } = params;
   const iframeRef = useRef(null);
 
-  const updatePaymentAmount = useCallback((amount) => {
-    if (!iframeRef.current) {
-      return;
-    }
-
-    iframeRef.current.contentWindow.postMessage({ action: 'setAmount', payload: amount }, '*');
+  const updatePaymentAmount = useCallback(amount => {
+    postAmount(iframeRef.current, amount);
   }, []);
 
   useEffect(() => {
-    const handleTrackPaymentsEventCallback = (event) => {
-      if (!event.origin.match(/https:\/\/payment\.kassellabs\.io$/)) {
-        return;
-      }
-
-      const { data } = event;
-      const isPaymentSuccess = data && 'success' === data.action && 'payment' === data.type;
-      if (isPaymentSuccess && window.dataLayer) {
-        window.dataLayer.push({
-          event: 'purchase',
-          value: data.payload.finalAmount,
-          currency: data.payload.currency,
-        });
-      }
+    const handleTrackPaymentsEventCallback = event => {
+      const purchase = purchaseEvent(iframeRef.current, event);
+      if (purchase && window.dataLayer) window.dataLayer.push(purchase);
     };
 
     window.addEventListener('message', handleTrackPaymentsEventCallback);
@@ -59,10 +45,12 @@ const DonateDownloadPage = ({ match }) => {
         </div>
         <iframe
           ref={iframeRef}
+          referrerPolicy="origin"
           className="stripe"
           id="stripeDonateIframe"
           title="Stripe Payment Form"
           src={`${paymentPageUrl}?embed=true&app=westworld&code=${openingKey}&amount=2000`}
+          allow="payment"
           allowpaymentrequest="true"
         />
       </div>

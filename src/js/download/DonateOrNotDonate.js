@@ -21,7 +21,7 @@ const DonateOrNotDonate = ({ match, hideNoDonateOption = false }) => {
           <ButtonLink to={`/${openingKey}/download/request`} className="button small increase-padding">
             NO, I{'\''}LL GET IN THE QUEUE!
           </ButtonLink>
-        )}
+          )}
       </div>
     </Fragment>
   );

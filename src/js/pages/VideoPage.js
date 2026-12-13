@@ -15,6 +15,7 @@ class VideoPage extends React.Component {
   static propTypes = {
     match: PropTypes.object,
     loadOpening: PropTypes.func,
+    openingKey: PropTypes.string,
   };
 
   state = {
@@ -48,19 +49,19 @@ class VideoPage extends React.Component {
 
   _setFullscreen = () => {
     this.setState({ isFullscreenEnabled: true });
-  }
+  };
 
-  handleChangeFullscreen = (isFullscreenEnabled) => {
+  handleChangeFullscreen = isFullscreenEnabled => {
     this.setState({ isFullscreenEnabled });
-  }
+  };
 
   handleVideoEnd = () => {
     this.setState({ isFullscreenEnabled: false, videoEnded: true, playAgain: false });
-  }
+  };
 
   _playAgain = () => {
     this.setState({ playAgain: true, videoEnded: false });
-  }
+  };
 
   render() {
     const { match } = this.props;
@@ -77,24 +78,25 @@ class VideoPage extends React.Component {
         />
         {IS_DEFAULT_MODE && (
           <Fragment>
-            { videoEnded &&
-              <AfterVideoCard />
-            }
+            { videoEnded
+              && <AfterVideoCard />}
             <div className="buttons-container">
-              {fscreen.fullscreenEnabled && !videoEnded &&
+              {fscreen.fullscreenEnabled && !videoEnded
+              && (
               <Fragment>
                 <ButtonLink to={`/${openingKey}/download`} className="button">DOWNLOAD</ButtonLink>
                 <ButtonLink to={`/${openingKey}/edit`} className="button">BACK TO EDIT</ButtonLink>
               </Fragment>
-              }
-              {videoEnded &&
-              <button onClick={this._playAgain} className="button">
+              )}
+              {videoEnded
+              && (
+              <button type="button" onClick={this._playAgain} className="button">
                 PLAY AGAIN
               </button>
-            }
+              )}
             </div>
           </Fragment>
-         )}
+        )}
       </div>
     );
   }

@@ -8,7 +8,7 @@ import Http from './Http';
 
 const SERVER_TIMESTAMP = { '.sv': 'timestamp' };
 
-export const _parseFirebasekey = (key) => {
+export const _parseFirebasekey = key => {
   const result = {
     baseURL: defaultFirebase,
   };
@@ -31,7 +31,7 @@ export const _parseFirebasekey = (key) => {
   return result;
 };
 
-export const _parseSpecialKeys = (key) => {
+export const _parseSpecialKeys = key => {
   switch (key) {
     case 'Season1':
       return 'WLDoWtZ4-d3ytwMembH4';
@@ -43,7 +43,7 @@ export const _parseSpecialKeys = (key) => {
 
 const openingsCache = {};
 
-export const _generateUrlWithKey = (key) => {
+export const _generateUrlWithKey = key => {
   const openingPrefix = '/openings/';
   return `${openingPrefix}-${key}.json`;
 };
@@ -52,18 +52,18 @@ export const _generateUrlWithKey = (key) => {
 // references verbatim — the full app code `W<id>`, or the `Season1` alias (that's
 // how they were migrated / stored), so the read uses `initialKey` directly (no
 // special-key resolution, no prefix strip / leading dash).
-const _fetchFromIntros = async (initialKey) => {
+const _fetchFromIntros = async initialKey => {
   const response = await Http(introsApiUrl).get(`/openings/${initialKey}.json`);
   return response.data || null; // intros returns literal null (HTTP 200) when absent
 };
 
-const _fetchFromFirebase = async (rawkey) => {
+const _fetchFromFirebase = async rawkey => {
   const { baseURL, key } = _parseFirebasekey(rawkey);
   const response = await Http(baseURL).get(_generateUrlWithKey(key));
   return response.data || null;
 };
 
-export const fetchKey = async (initialKey) => {
+export const fetchKey = async initialKey => {
   const openingFromCache = openingsCache[initialKey];
   if (openingFromCache) {
     return openingFromCache;
@@ -74,7 +74,7 @@ export const fetchKey = async (initialKey) => {
   Raven.captureBreadcrumb({
     message: 'Loading intro.',
     category: 'info',
-    data: { initialKey, source: introsApiUrl ? 'intros' : 'firebase' },
+    data: { source: introsApiUrl ? 'intros' : 'firebase' },
   });
 
   // Prefer the unified store; fall back to Firebase on miss/error so a not-yet-
@@ -85,7 +85,7 @@ export const fetchKey = async (initialKey) => {
     try {
       opening = await _fetchFromIntros(initialKey);
     } catch (error) {
-      Raven.captureException(error);
+      Raven.captureException(new Error('Intro lookup failed'));
     }
   }
   if (!opening) {
@@ -93,7 +93,7 @@ export const fetchKey = async (initialKey) => {
   }
 
   if (!opening) {
-    const error = new Error(`Opening not found: ${initialKey}`);
+    const error = new Error('Opening not found');
     Raven.captureException(error);
     return opening;
   }
@@ -103,8 +103,7 @@ export const fetchKey = async (initialKey) => {
   return opening;
 };
 
-
-export const saveOpening = async (opening) => {
+export const saveOpening = async opening => {
   const http = Http(defaultFirebase);
 
   opening.created = SERVER_TIMESTAMP;
@@ -121,7 +120,7 @@ export const saveOpening = async (opening) => {
     try {
       await Http(introsApiUrl).put(`/openings/${key}.json`, opening);
     } catch (error) {
-      Raven.captureException(error);
+      Raven.captureException(new Error('Mirror failed'));
     }
   }
 

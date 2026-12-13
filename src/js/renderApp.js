@@ -10,7 +10,7 @@ import ErrorBoundary from './ErrorBoundary';
 
 import { IS_DEFAULT_MODE } from './api/config';
 
-const renderWithAnimationConfig = (animationConfig) => {
+const renderWithAnimationConfig = animationConfig => {
   const AnimationConfigProvider = AnimationConfigContext.Provider;
 
   const mountNode = document.getElementById('app');

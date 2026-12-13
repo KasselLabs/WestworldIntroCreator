@@ -9,7 +9,7 @@ const ButtonLink = ({
   style,
 }) => (
   <Link to={to} style={{ display: 'inline-block' }}>
-    <button className={className} style={style}>
+    <button type="button" className={className} style={style}>
       {children}
     </button>
   </Link>

@@ -10,7 +10,7 @@ class FakeVideo extends Component {
     onPlay: PropTypes.func,
     onReady: PropTypes.func,
     onEnd: PropTypes.func,
-  }
+  };
 
   componentDidMount() {
     this._setupFakePlayer();
@@ -25,14 +25,14 @@ class FakeVideo extends Component {
     if (window.introStartCallback) {
       window.introStartCallback();
     }
-  }
+  };
 
   _endCallback = () => {
     this.props.onEnd();
     if (window.introEndedCallback) {
       window.introEndedCallback();
     }
-  }
+  };
 
   _setupFakePlayer() {
     window.playApp = () => {

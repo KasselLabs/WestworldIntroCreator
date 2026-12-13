@@ -11,14 +11,14 @@ import { getLastStatus } from '../api/queueApi';
 class RequestedPage extends Component {
   static propTypes = {
     match: PropTypes.object,
-  }
+  };
 
   state = {
     isLoading: true,
     status: null,
-  }
+  };
 
-  componentDidMount = async () => {
+  async componentDidMount() {
     const { match: { params } } = this.props;
     const { openingKey } = params;
     try {
@@ -35,7 +35,6 @@ class RequestedPage extends Component {
     const { status: { position } } = this.state;
     const etaText = calculateEta(position);
 
-
     return (
       <Fragment>
         <p>
@@ -46,7 +45,7 @@ class RequestedPage extends Component {
         <RequestedPagesFooter openingKey={openingKey} />
       </Fragment>
     );
-  }
+  };
 
   render() {
     const { isLoading, error } = this.state;
@@ -64,6 +63,5 @@ class RequestedPage extends Component {
     );
   }
 }
-
 
 export default RequestedPage;

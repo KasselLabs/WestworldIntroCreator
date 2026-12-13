@@ -32,7 +32,7 @@ const calcVideoSize = (viewportHeight, viewportWidth) => {
   return videoSize;
 };
 
-const calcViewportSize = (videoContainer) => {
+const calcViewportSize = videoContainer => {
   const isFullscreen = document.fullscreenElement !== null;
   if (isFullscreen) {
     return {
@@ -70,7 +70,7 @@ const getAnimationConfiguration = () => {
     const relativeFontSize = calcRelativeValue(defaultFontSize, video.width);
     configurations.overlay_content.fontSize = relativeFontSize;
 
-    configurations.texts = configurations.texts.map((text) => {
+    configurations.texts = configurations.texts.map(text => {
       const top = calcRelativeValue(text.top, video.width);
       const left = calcRelativeValue(text.left, video.width);
       const width = text.width ? calcRelativeValue(text.width, video.width) : '';

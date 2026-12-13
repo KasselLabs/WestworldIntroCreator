@@ -16,7 +16,7 @@ const showErrorAlert = ({ text, ...config }) => (
     html: `${sanitizeHTML(text)} <br/> Sorry for the inconvience! We have been notified,
  but you can click on the button below to fill out a report with more information.`,
     ...config,
-  }).then((result) => {
+  }).then(result => {
     if (result.value) {
       // report button
       Raven.lastEventId();
