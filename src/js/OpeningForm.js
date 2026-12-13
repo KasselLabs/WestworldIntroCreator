@@ -10,7 +10,7 @@ import OpeningProvider from './common/OpeningProvider';
 import { season1 } from './animationData/defaultTexts.json';
 import firebaseOpeningEncode from './api/firebaseOpeningEncode';
 
-const getStateFromProps = (props) => {
+const getStateFromProps = props => {
   const { opening } = props;
 
   if (opening) {
@@ -39,7 +39,7 @@ class OpeningForm extends Component {
     history: PropTypes.object,
 
     showDownloadButton: PropTypes.bool,
-  }
+  };
 
   constructor(props) {
     super(props);
@@ -59,7 +59,7 @@ class OpeningForm extends Component {
 
     if (openingKeyChanged) {
       const keys = Object.keys(this.inputsRefs);
-      keys.forEach((key) => {
+      keys.forEach(key => {
         this.inputsRefs[key].current.value = opening.texts[`text${key}`];
       });
     }
@@ -68,7 +68,7 @@ class OpeningForm extends Component {
   _goToDownloadPage = () => {
     const { openingKey, history } = this.props;
     history.push(`/${openingKey}/download`);
-  }
+  };
 
   _download = async () => {
     const { openingKey, playNewOpening, history } = this.props;
@@ -110,9 +110,9 @@ class OpeningForm extends Component {
     if (this._isValidOpening(openingFromForm)) {
       playNewOpening(openingNow, history);
     }
-  }
+  };
 
-  _isValidOpening = (opening) => {
+  _isValidOpening = opening => {
     const { texts } = opening;
 
     const isAllTextsValid = texts.every((text, index) => {
@@ -169,7 +169,7 @@ class OpeningForm extends Component {
     return values;
   }
 
-  _handleSubmit = (e) => {
+  _handleSubmit = e => {
     e.preventDefault();
     const values = this._getFormValues();
     const { playNewOpening, history } = this.props;
@@ -182,7 +182,7 @@ class OpeningForm extends Component {
       const encodedOpening = firebaseOpeningEncode(opening);
       playNewOpening(encodedOpening, history);
     }
-  }
+  };
 
   render() {
     const { showDownloadButton } = this.props;
@@ -195,9 +195,8 @@ class OpeningForm extends Component {
           </div>
           <div className="buttons">
             <button type="submit" className="button big">PLAY</button>
-            { showDownloadButton &&
-              <button type="button" onClick={this._download} className="button big">DOWNLOAD</button>
-            }
+            { showDownloadButton
+              && <button type="button" onClick={this._download} className="button big">DOWNLOAD</button>}
           </div>
         </form>
       </div>

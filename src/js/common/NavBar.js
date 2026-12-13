@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 
-import kasselLogo from '../../assets/img/KasselLabsLogo.png';
+import kasselLogo from 'url:../../assets/img/KasselLabsLogo.png';
 
 class NavBar extends Component {
   state = {
@@ -11,7 +11,7 @@ class NavBar extends Component {
     this.setState({
       showMenu: !this.state.showMenu,
     });
-  }
+  };
 
   render() {
     const { showMenu } = this.state;
@@ -30,7 +30,8 @@ class NavBar extends Component {
           </ul>
         </li>
         <li><a href="https://kassellabs.io">MORE APPS</a></li>
-      </ul>);
+      </ul>
+    );
 
     return (
       <nav className="navBar">
@@ -40,11 +41,11 @@ class NavBar extends Component {
               <img src={kasselLogo} alt="Kassel Labs" height="20" />
             </a>
           </div>
-          <label htmlFor="show-menu" className="show-menu">
+          <label aria-label="Menu" htmlFor="show-menu" className="show-menu">
             <span />
             <span />
             <span />
-            <input onChange={this._toggleMenu} type="checkbox" id="show-menu" role="button" />
+            <input aria-label="Menu" onChange={this._toggleMenu} type="checkbox" id="show-menu" role="button" />
           </label>
           {menu}
         </div>

@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import PropTypes from 'prop-types';
 
 import Loader from '../download/Loader';
 import { fetchStatus } from '../api/queueApi';
@@ -8,6 +9,8 @@ import RenderedStatus from '../download/RenderedStatus';
 import DownloadPageContainer from '../download/DownloadPageContainer';
 
 class DownloadPage extends Component {
+  static propTypes = { match: PropTypes.object };
+
   constructor() {
     super();
 
@@ -17,7 +20,7 @@ class DownloadPage extends Component {
     };
   }
 
-  componentDidMount = async () => {
+  async componentDidMount() {
     const { match: { params } } = this.props;
     const { openingKey } = params;
 

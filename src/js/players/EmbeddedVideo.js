@@ -18,7 +18,7 @@ class EmbeddedVideo extends Component {
     onEnd: PropTypes.func,
     onStateChange: PropTypes.func,
     hasPlayerError: PropTypes.bool,
-  }
+  };
 
   constructor(props) {
     super(props);
@@ -43,19 +43,19 @@ class EmbeddedVideo extends Component {
     if (window.introStartCallback) {
       window.introStartCallback();
     }
-  }
+  };
 
   _endCallback = () => {
     this.props.onEnd();
     if (window.introEndedCallback) {
       window.introEndedCallback();
     }
-  }
+  };
 
   _removeMediaControls = () => {
     // this.player.core.$el.find('.media-control').remove();
     this.player.core.activeContainer.disableMediaControl();
-  }
+  };
 
   _setupPlayer() {
     const { onStateChange, onPause } = this.props;
@@ -91,7 +91,8 @@ class EmbeddedVideo extends Component {
 
     this.player.listenTo(
       this.player.core.activeContainer,
-      Clappr.Events.CONTAINER_STATE_BUFFERING, () => {
+      Clappr.Events.CONTAINER_STATE_BUFFERING,
+      () => {
         onStateChange(BUFFERING);
       },
     );

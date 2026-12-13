@@ -10,7 +10,7 @@ const DONATION_AMOUNTS = {
 export default function DonationOptions({ updatePaymentAmount }) {
   const [selectedOption, setSelectedOption] = useState('no-watermark');
 
-  const selectOption = useCallback((option) => {
+  const selectOption = useCallback(option => {
     setSelectedOption(option);
     updatePaymentAmount(DONATION_AMOUNTS[option]);
   });

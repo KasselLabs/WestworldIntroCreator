@@ -1,3 +1,5 @@
+import { safeRoute } from './telemetry';
+
 window.dataLayer = window.dataLayer || [];
 function gtag() {
   window.dataLayer.push(arguments); // eslint-disable-line prefer-rest-params
@@ -10,8 +12,11 @@ if ('production' === process.env.NODE_ENV) {
 
 const sendGAPageView = () => {
   if ('production' === process.env.NODE_ENV) {
+    const route = safeRoute(window.location.hash);
     gtag('config', gtagKey, {
-      page_path: `${window.location.pathname}${window.location.search}${window.location.hash}`,
+      page_path: route,
+      page_location: new URL(route, window.location.origin).href,
+      page_referrer: '',
     });
   }
 };

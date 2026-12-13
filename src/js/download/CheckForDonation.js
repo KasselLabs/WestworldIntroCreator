@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import PropTypes from 'prop-types';
 
 import { fetchStatus } from '../api/queueApi';
 import Loader from './Loader';
@@ -8,6 +9,8 @@ const CONFIRMED = 1;
 const NOT_FOUND = 2;
 
 class CheckForDonation extends Component {
+  static propTypes = { openingKey: PropTypes.string };
+
   constructor() {
     super();
 
@@ -57,7 +60,7 @@ class CheckForDonation extends Component {
     }
 
     setTimeout(this._fetchDownloadStatus, 3000);
-  }
+  };
 
   render() {
     const { status, error } = this.state;

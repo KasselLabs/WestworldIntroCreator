@@ -12,7 +12,7 @@ class EmailRequestField extends Component {
     match: PropTypes.object,
     history: PropTypes.object,
     donate: PropTypes.bool,
-  }
+  };
 
   constructor() {
     super();
@@ -23,7 +23,7 @@ class EmailRequestField extends Component {
   state = {
     isLoading: false,
     hasError: false,
-  }
+  };
 
   goToNextPage = () => {
     const { match, history, donate } = this.props;
@@ -35,9 +35,9 @@ class EmailRequestField extends Component {
     }
 
     history.push(`/${openingKey}/download/requested`);
-  }
+  };
 
-  handleSubmit = async (e) => {
+  handleSubmit = async e => {
     e.preventDefault();
     const { match } = this.props;
     const { openingKey } = match.params;
@@ -57,7 +57,7 @@ class EmailRequestField extends Component {
         hasError: true,
       });
     }
-  }
+  };
 
   render() {
     const { buttonLabel = 'SUBMIT REQUEST' } = this.props;
@@ -77,7 +77,7 @@ class EmailRequestField extends Component {
           required
         />
         {hasError && <p style={{ marginBottom: 0 }}>Error has occured, please try again!</p>}
-        <button className={classnames} style={{ marginTop: '20px' }}>
+        <button type="submit" className={classnames} style={{ marginTop: '20px' }}>
           <Loader />
           {buttonLabel}
         </button>

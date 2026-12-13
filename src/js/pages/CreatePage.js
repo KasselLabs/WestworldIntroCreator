@@ -9,7 +9,7 @@ import OpeningProvider from '../common/OpeningProvider';
 class CreatePage extends Component {
   static propTypes = {
     clearOpening: PropTypes.func,
-  }
+  };
 
   componentWillMount() {
     this.props.clearOpening();

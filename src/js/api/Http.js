@@ -1,57 +1,28 @@
 import axios from 'axios';
-import Counter from './Counter';
 
 const REQUEST_TIMEOUT = 20000;
-const MAX_TRIES = 3;
-
-const Tries = new Counter(MAX_TRIES);
-
-const _successInterceptor = res => res;
-
-const _sendRavenNotification = (errorData) => {
-  Raven.captureException(new Error(JSON.stringify(errorData)));
-};
-
-const _retryLastRequest = ({ config }) => {
-  const options = {
-    method: config.method,
-    url: config.url,
-    data: config.data ? JSON.parse(config.data) : null,
-    params: config.params,
-  };
-
-  return Http().request(options)
-    .then((response) => {
-      Tries.reset();
-      return response;
-    });
-};
-
-const _errorInterceptor = (error) => {
-  if (Tries.isMaxValue()) {
-    Tries.reset();
-    Raven.captureBreadcrumb({
-      message: `Error on request. Error code: ${error.code}`,
-      level: 'error',
-      data: {
-        response: error.response,
-      },
-    });
-
-    _sendRavenNotification(error);
-    throw error;
-  }
-
-  Tries.increment();
-  return _retryLastRequest(error);
-};
+const MAX_RETRIES = 3;
 
 function Http(baseURL) {
-  const http = axios.create({
-    baseURL,
-    timeout: REQUEST_TIMEOUT,
+  const http = axios.create({ baseURL, timeout: REQUEST_TIMEOUT });
+
+  http.interceptors.response.use(response => response, error => {
+    const { config, response } = error;
+    const status = response && response.status;
+    const retries = (config && config.retryCount) || 0;
+    const temporary = !response || 408 === status || status >= 500;
+    if (config && temporary && !axios.isCancel(error) && retries < MAX_RETRIES) {
+      return http.request({ ...config, retryCount: retries + 1 });
+    }
+
+    if (!axios.isCancel(error) && 'undefined' !== typeof Raven) {
+      const message = Number.isInteger(status) && status >= 400 && status <= 599
+        ? `HTTP ${status}`
+        : 'Network failure';
+      Raven.captureException(new Error(message));
+    }
+    throw error;
   });
-  http.interceptors.response.use(_successInterceptor, _errorInterceptor);
 
   return http;
 }

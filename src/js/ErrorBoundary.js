@@ -5,7 +5,7 @@ import PageContainer from './common/PageContainer';
 class ErrorBoundary extends Component {
   static propTypes = {
     children: PropTypes.any,
-  }
+  };
 
   constructor(props) {
     super(props);
@@ -22,7 +22,7 @@ class ErrorBoundary extends Component {
       return (
         <PageContainer>
           <div className="box-page error-boundary">
-            <div className="box" >
+            <div className="box">
               <h1 className="title">ERROR</h1>
               <img
                 src="https://media.giphy.com/media/fxIk0cODMTZrchdLzm/giphy.gif"
@@ -35,8 +35,8 @@ class ErrorBoundary extends Component {
                 information so we can help you as soon as possible.
               </p>
               <div className="center-content horizontal">
-                <button className="button small-medium" onClick={() => Raven.lastEventId() && Raven.showReportDialog()}>REPORT</button>
-                <button className="button small-medium" style={{ marginLeft: '20px' }} onClick={() => window.location.reload()}>RELOAD PAGE</button>
+                <button type="button" className="button small-medium" onClick={() => Raven.lastEventId() && Raven.showReportDialog()}>REPORT</button>
+                <button type="button" className="button small-medium" style={{ marginLeft: '20px' }} onClick={() => window.location.reload()}>RELOAD PAGE</button>
               </div>
             </div>
           </div>

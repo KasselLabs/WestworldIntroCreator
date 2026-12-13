@@ -1,4 +1,4 @@
-const firebaseOpeningEncode = (opening) => {
+const firebaseOpeningEncode = opening => {
   const encodedOpening = { ...opening };
 
   encodedOpening.texts = opening.texts.reduce((texts, current, index) => {

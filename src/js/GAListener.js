@@ -7,7 +7,7 @@ class GAListener extends PureComponent {
   static propTypes = {
     children: PropTypes.node.isRequired,
     history: PropTypes.object,
-  }
+  };
 
   componentDidMount() {
     const { history } = this.props;

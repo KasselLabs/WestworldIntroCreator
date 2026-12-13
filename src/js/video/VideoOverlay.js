@@ -50,5 +50,4 @@ const mapContextToProps = context => ({
   opening: context.opening,
 });
 
-
 export default connectContext(OpeningProvider, mapContextToProps)(VideoOverlay);

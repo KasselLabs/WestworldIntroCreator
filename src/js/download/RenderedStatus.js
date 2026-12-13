@@ -10,7 +10,7 @@ const RenderedStatus = ({ status: { downloadUrl } }) => (
     </p>
     <div className="center-content">
       <a href={downloadUrl} style={{ display: 'inline-block' }} download>
-        <button className="button medium">
+        <button type="button" className="button medium">
           DOWNLOAD
         </button>
       </a>

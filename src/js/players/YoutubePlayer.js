@@ -4,9 +4,9 @@ import YouTube from 'react-youtube';
 import { BUFFERING, PAUSED } from './constants';
 
 class YoutubePlayer extends Component {
-  propTypes = {
+  static propTypes = {
     onStateChange: PropTypes.func,
-  }
+  };
 
   constructor() {
     super();
@@ -16,9 +16,9 @@ class YoutubePlayer extends Component {
 
   play = () => {
     this.youtubePlayer.current.internalPlayer.playVideo();
-  }
+  };
 
-  _checkState = (state) => {
+  _checkState = state => {
     const isBuffering = YouTube.PlayerState.BUFFERING === state;
     if (isBuffering) {
       return BUFFERING;
@@ -30,15 +30,15 @@ class YoutubePlayer extends Component {
     }
 
     return state;
-  }
+  };
 
-  _onStateChange = (event) => {
+  _onStateChange = event => {
     const state = event.data;
 
     const parsedState = this._checkState(state);
 
     this.props.onStateChange(parsedState);
-  }
+  };
 
   render() {
     const opts = {

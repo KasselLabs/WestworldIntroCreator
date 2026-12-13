@@ -1,4 +1,4 @@
-export const documentReady = (handler) => {
+export const documentReady = handler => {
   if (document.attachEvent ? 'complete' === document.readyState : 'loading' !== document.readyState) {
     handler();
   } else {

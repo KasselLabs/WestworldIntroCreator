@@ -10,14 +10,14 @@ class DownloadPageContainer extends Component {
     match: PropTypes.object,
     children: PropTypes.node,
     title: PropTypes.string,
-  }
+  };
 
   _backToEdit = () => {
     const { history, match } = this.props;
     const { openingKey } = match.params;
 
     history.push(`/${openingKey}/edit`);
-  }
+  };
 
   render() {
     const { title = 'DOWNLOAD' } = this.props;
@@ -25,7 +25,7 @@ class DownloadPageContainer extends Component {
       <PageContainer>
         <div className="download-page box-page">
           <div className="box">
-            <button id="closeButton" className="button" onClick={this._backToEdit}>x</button>
+            <button type="button" id="closeButton" className="button" onClick={this._backToEdit}>x</button>
             <h1 className="title">{title}</h1>
             <div>
               {this.props.children}

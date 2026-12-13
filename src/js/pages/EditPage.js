@@ -20,7 +20,7 @@ class EditPage extends Component {
   state = {
     isLoading: true,
     opening: null,
-  }
+  };
 
   static getDerivedStateFromProps(nextProps) {
     if (nextProps.opening) {
@@ -51,11 +51,12 @@ class EditPage extends Component {
       <PageContainer>
         <LoadingLayer isLoading={isLoading} />
 
-        {opening &&
+        {opening
+          && (
           <OpeningForm
             showDownloadButton
           />
-        }
+          )}
 
       </PageContainer>
     );

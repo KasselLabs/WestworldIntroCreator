@@ -1,6 +1,29 @@
 {
-    "parser": "babel-eslint",
+    "parser": "@babel/eslint-parser",
+    "parserOptions": {
+      "requireConfigFile": false,
+      "babelOptions": {
+        "presets": ["@babel/preset-react"]
+      }
+    },
     "rules": {
+      "react/no-unknown-property": ["error", {"ignore": ["allowpaymentrequest"]}],
+      "arrow-parens": ["error", "as-needed"],
+      "react/function-component-definition": ["error", {"namedComponents": ["arrow-function", "function-declaration"]}],
+      "react/static-property-placement": ["error", "static public field"],
+      "react/state-in-constructor": 0,
+      "react/jsx-fragments": ["error", "element"],
+      "react/jsx-one-expression-per-line": 0,
+      "react/destructuring-assignment": 0,
+      "react/jsx-props-no-spreading": "warn",
+      "react/no-unused-class-component-methods": "warn",
+      "react/no-unused-prop-types": "warn",
+      "react/no-arrow-function-lifecycle": "warn",
+      "react/no-access-state-in-setstate": "warn",
+      "react/no-deprecated": "warn",
+      "react/sort-comp": "warn",
+      "import/no-cycle": "warn",
+
       "import/no-extraneous-dependencies": 0,
       "class-methods-use-this": 0,
       "import/extensions": 0,

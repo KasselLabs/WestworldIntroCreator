@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import logo from '../../assets/img/westworldlogo.svg';
+import logo from 'url:../../assets/img/westworldlogo.svg';
 
 const LoadingLayer = ({ isLoading }) => {
   if (!isLoading) {
