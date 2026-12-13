@@ -1,4 +1,4 @@
-# Westworld Intro Creator [![Build Status](https://travis-ci.com/KasselLabs/WestworldIntroCreator.svg?branch=develop)](https://travis-ci.com/KasselLabs/WestworldIntroCreator)
+# Westworld Intro Creator
 
 **Create your own Westworld opening.**
 
@@ -32,3 +32,5 @@ come from the configured checkout frame.
 ## Contact
 
 [westworld@kassellabs.io](mailto:westworld@kassellabs.io)
+
+The Vercel preview and production build run lint, tests and the public editor build in sequence. A failed step stops publication. The renderer uses its own build command.

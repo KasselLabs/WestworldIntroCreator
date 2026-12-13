@@ -14,3 +14,8 @@ test('deployment sends MIME and referrer guards without blocking embedding', () 
   assert.equal(values['x-frame-options'], undefined);
   assert.doesNotMatch(values['content-security-policy'] || '', /frame-ancestors/);
 });
+
+test('Vercel requires lint and tests before publishing the editor', () => {
+  const config = JSON.parse(fs.readFileSync(path.join(__dirname, '../vercel.json')));
+  assert.equal(config.buildCommand, 'npm run lint && npm test && npm run build');
+});
