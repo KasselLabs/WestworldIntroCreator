@@ -18,4 +18,5 @@ test('deployment sends MIME and referrer guards without blocking embedding', () 
 test('Vercel requires lint and tests before publishing the editor', () => {
   const config = JSON.parse(fs.readFileSync(path.join(__dirname, '../vercel.json')));
   assert.equal(config.buildCommand, 'npm run lint && npm test && npm run build');
+  for (const rule of config.headers) assert.deepEqual(Object.keys(rule).sort(), ['headers', 'source']);
 });

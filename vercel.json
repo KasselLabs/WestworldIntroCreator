@@ -3,8 +3,7 @@
   "headers": [
     {
       "source": "/(.*)",
-      "buildCommand": "npm run lint && npm test && npm run build",
-  "headers": [
+      "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
